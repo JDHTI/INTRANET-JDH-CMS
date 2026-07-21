@@ -1,28 +1,11 @@
 'use strict';
 
-const fs = require('fs-extra');
 const path = require('path');
+const fs = require('fs-extra');
 const mime = require('mime-types');
-const { categories, authors, articles, global, about } = require('../data/data.json');
+const { zonas, noticias } = require('../data/noticias-seed.json');
 
-async function seedExampleApp() {
-  const shouldImportSeedData = await isFirstRun();
-
-  if (shouldImportSeedData) {
-    try {
-      console.log('Setting up the template...');
-      await importSeedData();
-      console.log('Ready to go');
-    } catch (error) {
-      console.log('Could not import seed data');
-      console.error(error);
-    }
-  } else {
-    console.log(
-      'Seed data has already been imported. We cannot reimport unless you clear your database first.'
-    );
-  }
-}
+const PLACEHOLDER_COVER_FILE = 'noticia-placeholder.jpg';
 
 async function isFirstRun() {
   const pluginStore = strapi.store({
@@ -36,222 +19,168 @@ async function isFirstRun() {
 }
 
 async function setPublicPermissions(newPermissions) {
-  // Find the ID of the public role
   const publicRole = await strapi.query('plugin::users-permissions.role').findOne({
-    where: {
-      type: 'public',
-    },
+    where: { type: 'public' },
   });
 
-  // Create the new permissions and link them to the public role
   const allPermissionsToCreate = [];
-  Object.keys(newPermissions).map((controller) => {
+  Object.keys(newPermissions).forEach((controller) => {
     const actions = newPermissions[controller];
-    const permissionsToCreate = actions.map((action) => {
-      return strapi.query('plugin::users-permissions.permission').create({
-        data: {
-          action: `api::${controller}.${controller}.${action}`,
-          role: publicRole.id,
-        },
-      });
+    actions.forEach((action) => {
+      allPermissionsToCreate.push(
+        strapi.query('plugin::users-permissions.permission').create({
+          data: {
+            action: `api::${controller}.${controller}.${action}`,
+            role: publicRole.id,
+          },
+        })
+      );
     });
-    allPermissionsToCreate.push(...permissionsToCreate);
   });
   await Promise.all(allPermissionsToCreate);
 }
 
-function getFileSizeInBytes(filePath) {
-  const stats = fs.statSync(filePath);
-  const fileSizeInBytes = stats['size'];
-  return fileSizeInBytes;
-}
-
 function getFileData(fileName) {
   const filePath = path.join('data', 'uploads', fileName);
-  // Parse the file metadata
-  const size = getFileSizeInBytes(filePath);
+  const size = fs.statSync(filePath).size;
   const ext = fileName.split('.').pop();
-  const mimeType = mime.lookup(ext || '') || '';
-
-  return {
-    filepath: filePath,
-    originalFileName: fileName,
-    size,
-    mimetype: mimeType,
-  };
+  const mimetype = mime.lookup(ext || '') || '';
+  return { filepath: filePath, originalFileName: fileName, size, mimetype };
 }
 
 async function uploadFile(file, name) {
-  return strapi
+  const [uploaded] = await strapi
     .plugin('upload')
     .service('upload')
     .upload({
       files: file,
       data: {
         fileInfo: {
-          alternativeText: `An image uploaded to Strapi called ${name}`,
+          alternativeText: `Imagen de portada: ${name}`,
           caption: name,
           name,
         },
       },
     });
+  return uploaded;
 }
 
-// Create an entry and attach files if there are any
-async function createEntry({ model, entry }) {
-  try {
-    // Actually create the entry in Strapi
-    await strapi.documents(`api::${model}.${model}`).create({
-      data: entry,
-    });
-  } catch (error) {
-    console.error({ model, entry, error });
-  }
+async function getOrUploadCoverImage() {
+  const nameNoExt = PLACEHOLDER_COVER_FILE.replace(/\..*$/, '');
+  const existing = await strapi.query('plugin::upload.file').findOne({
+    where: { name: nameNoExt },
+  });
+  if (existing) return existing;
+
+  const fileData = getFileData(PLACEHOLDER_COVER_FILE);
+  return uploadFile(fileData, nameNoExt);
 }
 
-async function checkFileExistsBeforeUpload(files) {
-  const existingFiles = [];
-  const uploadedFiles = [];
-  const filesCopy = [...files];
-
-  for (const fileName of filesCopy) {
-    // Check if the file already exists in Strapi
-    const fileWhereName = await strapi.query('plugin::upload.file').findOne({
-      where: {
-        name: fileName.replace(/\..*$/, ''),
-      },
-    });
-
-    if (fileWhereName) {
-      // File exists, don't upload it
-      existingFiles.push(fileWhereName);
-    } else {
-      // File doesn't exist, upload it
-      const fileData = getFileData(fileName);
-      const fileNameNoExtension = fileName.split('.').shift();
-      const [file] = await uploadFile(fileData, fileNameNoExtension);
-      uploadedFiles.push(file);
+function toStrapiBlocks(blocks) {
+  return blocks.map((block) => {
+    if (block.type === 'heading') {
+      return { type: 'heading', level: 2, children: [{ type: 'text', text: block.text }] };
     }
-  }
-  const allFiles = [...existingFiles, ...uploadedFiles];
-  // If only one file then return only that file
-  return allFiles.length === 1 ? allFiles[0] : allFiles;
-}
-
-async function updateBlocks(blocks) {
-  const updatedBlocks = [];
-  for (const block of blocks) {
-    if (block.__component === 'shared.media') {
-      const uploadedFiles = await checkFileExistsBeforeUpload([block.file]);
-      // Copy the block to not mutate directly
-      const blockCopy = { ...block };
-      // Replace the file name on the block with the actual file
-      blockCopy.file = uploadedFiles;
-      updatedBlocks.push(blockCopy);
-    } else if (block.__component === 'shared.slider') {
-      // Get files already uploaded to Strapi or upload new files
-      const existingAndUploadedFiles = await checkFileExistsBeforeUpload(block.files);
-      // Copy the block to not mutate directly
-      const blockCopy = { ...block };
-      // Replace the file names on the block with the actual files
-      blockCopy.files = existingAndUploadedFiles;
-      // Push the updated block
-      updatedBlocks.push(blockCopy);
-    } else {
-      // Just push the block as is
-      updatedBlocks.push(block);
+    if (block.type === 'quote') {
+      return { type: 'quote', children: [{ type: 'text', text: block.text }] };
     }
-  }
-
-  return updatedBlocks;
-}
-
-async function importArticles() {
-  for (const article of articles) {
-    const cover = await checkFileExistsBeforeUpload([`${article.slug}.jpg`]);
-    const updatedBlocks = await updateBlocks(article.blocks);
-
-    await createEntry({
-      model: 'article',
-      entry: {
-        ...article,
-        cover,
-        blocks: updatedBlocks,
-        // Make sure it's not a draft
-        publishedAt: Date.now(),
-      },
-    });
-  }
-}
-
-async function importGlobal() {
-  const favicon = await checkFileExistsBeforeUpload(['favicon.png']);
-  const shareImage = await checkFileExistsBeforeUpload(['default-image.png']);
-  return createEntry({
-    model: 'global',
-    entry: {
-      ...global,
-      favicon,
-      // Make sure it's not a draft
-      publishedAt: Date.now(),
-      defaultSeo: {
-        ...global.defaultSeo,
-        shareImage,
-      },
-    },
+    if (block.type === 'list') {
+      return {
+        type: 'list',
+        format: 'unordered',
+        children: block.items.map((item) => ({
+          type: 'list-item',
+          children: [{ type: 'text', text: item }],
+        })),
+      };
+    }
+    return { type: 'paragraph', children: [{ type: 'text', text: block.text }] };
   });
 }
 
-async function importAbout() {
-  const updatedBlocks = await updateBlocks(about.blocks);
-
-  await createEntry({
-    model: 'about',
-    entry: {
-      ...about,
-      blocks: updatedBlocks,
-      // Make sure it's not a draft
-      publishedAt: Date.now(),
-    },
-  });
-}
-
-async function importCategories() {
-  for (const category of categories) {
-    await createEntry({ model: 'category', entry: category });
+async function importZonas() {
+  const idByCode = {};
+  for (const zona of zonas) {
+    const created = await strapi.documents('api::zona.zona').create({
+      data: { code: zona.code, label: zona.label },
+    });
+    idByCode[zona.code] = created.id;
   }
+  return idByCode;
 }
 
-async function importAuthors() {
-  for (const author of authors) {
-    const avatar = await checkFileExistsBeforeUpload([author.avatar]);
+async function importCatalog(uid, names) {
+  const idByName = {};
+  for (const name of names) {
+    const created = await strapi.documents(uid).create({ data: { name } });
+    idByName[name] = created.id;
+  }
+  return idByName;
+}
 
-    await createEntry({
-      model: 'author',
-      entry: {
-        ...author,
-        avatar,
+async function importNoticias(zonaIdByCode) {
+  const areaNames = [...new Set(noticias.map((n) => n.area))];
+  const categoriaNames = [...new Set(noticias.map((n) => n.categoria))];
+  const tagNames = [...new Set(noticias.flatMap((n) => n.tags))];
+
+  const areaIdByName = await importCatalog('api::area.area', areaNames);
+  const categoriaIdByName = await importCatalog('api::categoria.categoria', categoriaNames);
+  const tagIdByName = await importCatalog('api::tag.tag', tagNames);
+  const cover = await getOrUploadCoverImage();
+
+  for (const noticia of noticias) {
+    await strapi.documents('api::noticia.noticia').create({
+      data: {
+        title: noticia.title,
+        slug: noticia.slug,
+        excerpt: noticia.excerpt,
+        body: toStrapiBlocks(noticia.body),
+        tipo: noticia.tipo,
+        area: areaIdByName[noticia.area],
+        categoria: categoriaIdByName[noticia.categoria],
+        zona: zonaIdByCode[noticia.zona],
+        tags: noticia.tags.map((tag) => tagIdByName[tag]),
+        coverImage: cover.id,
+        mandatory: noticia.mandatory,
+        pinned: noticia.pinned,
+        readingTimeMin: noticia.readingTimeMin,
+        publishedAt: noticia.publishedAt,
       },
+      status: 'published',
     });
   }
 }
 
 async function importSeedData() {
-  // Allow read of application content types
   await setPublicPermissions({
-    article: ['find', 'findOne'],
-    category: ['find', 'findOne'],
-    author: ['find', 'findOne'],
-    global: ['find', 'findOne'],
-    about: ['find', 'findOne'],
+    noticia: ['find', 'findOne'],
+    zona: ['find', 'findOne'],
+    area: ['find', 'findOne'],
+    categoria: ['find', 'findOne'],
+    tag: ['find', 'findOne'],
   });
 
-  // Create all entries
-  await importCategories();
-  await importAuthors();
-  await importArticles();
-  await importGlobal();
-  await importAbout();
+  const zonaIdByCode = await importZonas();
+  await importNoticias(zonaIdByCode);
+}
+
+async function seedExampleApp() {
+  const shouldImportSeedData = await isFirstRun();
+
+  if (shouldImportSeedData) {
+    try {
+      console.log('Sembrando zonas, catálogos y noticias...');
+      await importSeedData();
+      console.log('Listo.');
+    } catch (error) {
+      console.log('No se pudo importar la semilla de datos');
+      console.error(error);
+    }
+  } else {
+    console.log(
+      'La semilla ya se importó antes. Limpia la base de datos si quieres reimportar.'
+    );
+  }
 }
 
 async function main() {
