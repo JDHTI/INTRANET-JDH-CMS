@@ -1,0 +1,13 @@
+node_modules
+.tmp
+.cache
+dist
+build
+.git
+.gitignore
+*.log
+.env
+.env.*
+README.md
+compose.yaml
+Dockerfile

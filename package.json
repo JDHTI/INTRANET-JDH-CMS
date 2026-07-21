@@ -9,6 +9,7 @@
     "deploy": "strapi deploy",
     "dev": "strapi develop",
     "develop": "strapi develop",
+    "seed:example": "node ./scripts/seed.js",
     "start": "strapi start",
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",
@@ -18,7 +19,9 @@
     "@strapi/plugin-cloud": "5.50.2",
     "@strapi/plugin-users-permissions": "5.50.2",
     "@strapi/strapi": "5.50.2",
-    "better-sqlite3": "12.8.0",
+    "fs-extra": "^10.0.0",
+    "mime-types": "^2.1.27",
+    "pg": "8.20.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-router-dom": "^6.0.0",
@@ -35,7 +38,7 @@
     "npm": ">=6.0.0"
   },
   "strapi": {
-    "uuid": "30153cb5-dc1e-4b9a-a638-8cf1a7abde0a",
-    "installId": "a135ef97109e7f385b43256bae7ca23261a28448fbed79f11b7e6f09030d340f"
+    "uuid": "b903e974-6815-4a88-92f8-aeef20706501",
+    "installId": "b039f7512f5c3a2b5cf0e071ebb94b26a66f2862244c67364f7fdd8a72cb9e13"
   }
 }
