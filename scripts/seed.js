@@ -129,7 +129,7 @@ async function importNoticias(zonaIdByCode) {
   const cover = await getOrUploadCoverImage();
 
   for (const noticia of noticias) {
-    await strapi.documents('api::noticia.noticia').create({
+    const created = await strapi.documents('api::noticia.noticia').create({
       data: {
         title: noticia.title,
         slug: noticia.slug,
@@ -147,6 +147,19 @@ async function importNoticias(zonaIdByCode) {
         publishedAt: noticia.publishedAt,
       },
       status: 'published',
+    });
+
+    // Strapi 5's Document Service unconditionally stamps `publishedAt` with
+    // the real creation time whenever it publishes an entry (both the
+    // `status: 'published'` create above and any follow-up `.update(...,
+    // { status: 'published' })` call do this) — a bare `publishedAt` inside
+    // `data` is silently discarded by the Document Service's own
+    // `filterDataPublishedAt` step. To make the seed data's staggered,
+    // historical dates stick, write the real column directly through the
+    // lower-level query engine, which bypasses that publish-lifecycle stamp.
+    await strapi.db.query('api::noticia.noticia').update({
+      where: { id: created.id },
+      data: { publishedAt: noticia.publishedAt },
     });
   }
 }
