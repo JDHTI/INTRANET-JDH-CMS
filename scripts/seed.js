@@ -109,10 +109,19 @@ async function importZonas() {
   return idByCode;
 }
 
+function slugify(name) {
+  return name
+    .normalize('NFD')
+    .replace(new RegExp('[̀-ͯ]', 'g'), '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 async function importCatalog(uid, names) {
   const idByName = {};
   for (const name of names) {
-    const created = await strapi.documents(uid).create({ data: { name } });
+    const created = await strapi.documents(uid).create({ data: { name, slug: slugify(name) } });
     idByName[name] = created.id;
   }
   return idByName;
@@ -144,7 +153,6 @@ async function importNoticias(zonaIdByCode) {
         mandatory: noticia.mandatory,
         pinned: noticia.pinned,
         readingTimeMin: noticia.readingTimeMin,
-        publishedAt: noticia.publishedAt,
       },
       status: 'published',
     });
