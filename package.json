@@ -11,6 +11,7 @@
     "develop": "strapi develop",
     "seed:example": "node ./scripts/seed.js",
     "seed:documentos": "node ./scripts/seed-documentos.js",
+    "seed:eventos": "node ./scripts/seed-eventos.js",
     "start": "strapi start",
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",

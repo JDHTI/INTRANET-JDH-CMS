@@ -44,3 +44,5 @@ yarn-error.log*
 next-env.d.ts
 
 
+# graphify: grafo generado (regenerar con `graphify update .`), no fuente
+/graphify-out/
