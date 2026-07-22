@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-Strapi 5 headless CMS backing JDH's intranet. The content-type shape (`article`, `author`, `category`, `about`, `global` + `shared.*` components) is Strapi's stock "blog" quick-start template, rebranded/repurposed for the intranet — not a custom domain model, so don't assume content types map to intranet-specific concepts beyond their literal names.
+Strapi 5 headless CMS backing JDH's intranet. Custom domain model — not the stock "blog" quick-start template (that was deleted in commit `3d2ae2c`; the compiled `dist/` may still contain traces of it, but it's excluded from the image and from TS compilation, so it's inert). Backs two frontend modules: **noticias** (news/comms, regionalized by `zona`) and **documentos** (downloadable corporate documents/policies, not regionalized).
 
 ## Commands
 
@@ -15,7 +15,8 @@ Package manager is **pnpm** (`pnpm-lock.yaml`, `pnpm-workspace.yaml` present) ev
 - `pnpm run build` — build the admin panel
 - `pnpm run console` — open the Strapi REPL console
 - `pnpm run deploy` — deploy via `strapi deploy` (Strapi Cloud)
-- `pnpm run seed:example` — run `scripts/seed.js` to import `data/data.json` seed content and set public-role permissions (skips silently if already run once; tracked via plugin store, not a DB flag you can easily reset)
+- `pnpm run seed:example` — run `scripts/seed.js`: seeds `zona`/`area`/`categoria`/`tag` catalogs + `noticia` entries from `data/noticias-seed.json`, and grants public `find`/`findOne` on all of them. Gated by a **global** `initHasRun` flag in the plugin store (skips silently once it has run — not a DB flag you can easily reset).
+- `pnpm run seed:documentos` — run `scripts/seed-documentos.js`: seeds `categoria-documento` + ~12 demo `documento` entries, and grants public `find`/`findOne`/`download` on `documento` + `categoria-documento`. **Idempotent permissions** (checks before creating, unlike `seed:example`'s `setPublicPermissions`) and its own separate latch (`documentosSeedHasRun`) — safe to re-run, and independent of whether `seed:example` already ran.
 - `pnpm run upgrade` / `pnpm run upgrade:dry` — run `@strapi/upgrade latest` (dry-run first to preview)
 
 There is no test suite and no lint script configured in this repo.
@@ -24,15 +25,20 @@ There is no test suite and no lint script configured in this repo.
 
 ### Content-type structure
 
-Every content type under `src/api/<name>/` follows the same four-folder Strapi convention, and **all of them are currently unmodified factory defaults**:
-- `content-types/<name>/schema.json` — the actual data model (attributes, relations, dynamiczone component lists)
+Every content type under `src/api/<name>/` follows the same four-folder Strapi convention:
+- `content-types/<name>/schema.json` — the actual data model (attributes, relations)
 - `controllers/<name>.ts` — `factories.createCoreController(...)`
 - `routes/<name>.ts` — `factories.createCoreRouter(...)`
 - `services/<name>.ts` — `factories.createCoreService(...)`
 
-When adding custom business logic (custom routes, lifecycle hooks, controller overrides), it goes in these same files using Strapi's factory override patterns — do not bypass the factory pattern for consistency with the rest of the codebase, unless there's a specific reason to.
+**Most are unmodified factory defaults.** The one exception: `documento`'s controller overrides `factories.createCoreController('api::documento.documento', ({ strapi }) => ({ ... }))` to add a custom `download` action (streams the attached file with `Content-Disposition: attachment` and the real filename — needed because `<a download>` is ignored cross-origin), paired with a second router file `routes/documento-download.ts` that Strapi auto-loads alongside the factory router. When adding custom business logic (custom routes, lifecycle hooks, controller overrides), follow this same factory-override pattern — do not bypass it for consistency with the rest of the codebase, unless there's a specific reason to.
 
-Current content types: `about` (single type), `global` (single type), `article` (collection type), `author` (collection type), `category` (collection type). Shared reusable components live in `src/components/shared/` (`media`, `quote`, `rich-text`, `seo`, `slider`) and are referenced from `dynamiczone` attributes (e.g. `article.blocks`, `about.blocks`) and from `global.defaultSeo`.
+Current content types:
+- **`noticia`** (collection, `draftAndPublish: true`) — news/comms. Relations: `area` (author-like, m2o), `categoria` (editorial taxonomy, m2o), `zona` (region, m2o), `tags` (m2m).
+- **`documento`** (collection, `draftAndPublish: true`) — downloadable documents/policies. Relations: `categoria` → `categoria-documento` (its own catalog, **not** `noticia`'s `categoria` — different taxonomies), `area` → the **same** `Area` catalog noticias uses. Has a `file` media attribute (`allowedTypes: ["files", "images"]`) and a custom `download` route/action.
+- **`area`, `categoria`, `categoria-documento`, `tag`, `zona`** (collections, `draftAndPublish: false`) — small catalogs. `area` is shared between `noticia` and `documento` (two separate relation attributes, `noticias` and `documentos`, both `mappedBy` back to their owning content type).
+
+No `dynamiczone`/shared components are in use — that was part of the deleted blog template.
 
 ### Configuration (`config/*.ts`)
 
