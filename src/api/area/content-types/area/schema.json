@@ -25,6 +25,12 @@
       "relation": "oneToMany",
       "target": "api::noticia.noticia",
       "mappedBy": "area"
+    },
+    "documentos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::documento.documento",
+      "mappedBy": "area"
     }
   }
 }
