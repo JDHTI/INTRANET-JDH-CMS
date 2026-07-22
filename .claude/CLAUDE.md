@@ -58,3 +58,11 @@ Required env vars (see `.env.example`): `HOST`, `PORT`, `APP_KEYS`, `API_TOKEN_S
 ### TypeScript
 
 `tsconfig.json` excludes `src/admin/`, `**/*.test.*`, and `src/plugins/**` from the server-side compilation — the admin panel has its own build (Vite, see `src/admin/vite.config.example.ts`) and is not part of the Strapi server TS project.
+
+## graphify
+
+This project has a knowledge graph at `graphify-out/` (nodes/edges/communities derived from the code — generated code-only, no LLM, via `graphify extract . --code-only` + `graphify cluster-only . --no-label`; see `.claude/skills/graphify/SKILL.md`). Community names are unlabeled (`Community N`) since no LLM backend ran.
+
+- For codebase questions, run `graphify query "<question>"` first when `graphify-out/graph.json` exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts — these return a scoped subgraph, usually much smaller than `GRAPH_REPORT.md` or raw grep output.
+- Read `graphify-out/GRAPH_REPORT.md` only for broad architecture review, or when query/path/explain don't surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost, no LLM key required).
