@@ -12,6 +12,8 @@
     "seed:example": "node ./scripts/seed.js",
     "seed:documentos": "node ./scripts/seed-documentos.js",
     "seed:eventos": "node ./scripts/seed-eventos.js",
+    "seed:contenido-semanal": "node ./scripts/seed-contenido-semanal.js",
+    "seed:frases-motivacionales": "node ./scripts/seed-frases-motivacionales.js",
     "start": "strapi start",
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",
