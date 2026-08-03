@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_contenido_secciones",
+  "info": {
+    "displayName": "Sección",
+    "icon": "align-left"
+  },
+  "options": {},
+  "attributes": {
+    "texto": {
+      "type": "blocks"
+    }
+  }
+}

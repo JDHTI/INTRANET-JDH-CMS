@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "contenidos_semanales",
+  "info": {
+    "singularName": "contenido-semanal",
+    "pluralName": "contenidos-semanales",
+    "displayName": "Contenido semanal",
+    "description": "Texto editorial de la página principal de la intranet — se publica uno por semana"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "secciones": {
+      "type": "component",
+      "component": "contenido.seccion",
+      "repeatable": true,
+      "min": 3
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "fechaPublicacion": {
+      "type": "date",
+      "required": true
+    }
+  }
+}
