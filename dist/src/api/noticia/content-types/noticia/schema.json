@@ -1,0 +1,83 @@
+{
+    "kind": "collectionType",
+    "collectionName": "noticias",
+    "info": {
+        "singularName": "noticia",
+        "pluralName": "noticias",
+        "displayName": "Noticia",
+        "description": "Noticias y comunicados corporativos de la intranet"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "title": {
+            "type": "string",
+            "required": true
+        },
+        "slug": {
+            "type": "uid",
+            "targetField": "title"
+        },
+        "excerpt": {
+            "type": "text",
+            "maxLength": 280
+        },
+        "body": {
+            "type": "blocks"
+        },
+        "tipo": {
+            "type": "enumeration",
+            "enum": ["noticia", "comunicado"],
+            "default": "noticia",
+            "required": true
+        },
+        "area": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::area.area",
+            "inversedBy": "noticias"
+        },
+        "categoria": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::categoria.categoria",
+            "inversedBy": "noticias"
+        },
+        "zona": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::zona.zona",
+            "inversedBy": "noticias"
+        },
+        "tags": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::tag.tag",
+            "inversedBy": "noticias"
+        },
+        "coverImage": {
+            "type": "media",
+            "multiple": false,
+            "required": false,
+            "allowedTypes": ["images"]
+        },
+        "mandatory": {
+            "type": "boolean",
+            "default": false
+        },
+        "pinned": {
+            "type": "boolean",
+            "default": false
+        },
+        "readingTimeMin": {
+            "type": "integer"
+        },
+        "notificacion": {
+            "type": "component",
+            "component": "notificaciones.notificacion",
+            "repeatable": false
+        }
+    }
+}

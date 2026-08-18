@@ -1,0 +1,78 @@
+/**
+ * Chrome negro del admin (DESIGN.md §4.1/§4.2 — header/nav siempre en
+ * --color-ink, en claro y oscuro).
+ *
+ * Por qué existe este archivo: en @strapi/design-system v2, el nav lateral
+ * (`LeftMenu`/`MainNav`) no tiene tokens propios — pinta fondo/texto/bordes
+ * con los MISMOS tokens `neutral*`/`primary*` que cards, tablas y formularios
+ * (`background="neutral0"`, `color: theme.colors.neutral500`, hover
+ * `neutral100`, activo `primary100`/`primary600`...). No se puede oscurecer
+ * sólo el nav cambiando `config.theme` sin oscurecer también el resto del
+ * admin. La única vía es CSS acotado al elemento del nav.
+ *
+ * Selectores elegidos — verificados contra el código fuente de
+ * @strapi/admin@5.50.2 (node_modules/.pnpm/@strapi+admin@.../dist/admin/admin/src):
+ *   - `nav`            → MainNav.mjs renderiza `tag: "nav"` (semántico, no una
+ *                        clase generada por styled-components).
+ *   - `#burger-menu`   → NavBurgerMenu.mjs fija `id: "burger-menu"` en el
+ *                        overlay móvil (id explícito en el JSX fuente).
+ *
+ * ADVERTENCIA: sigue dependiendo de la estructura interna de @strapi/admin.
+ * Revisar este archivo después de cada `pnpm run upgrade` — si el nav deja
+ * de verse negro, lo primero es re-diffear MainNav.mjs/NavBurgerMenu.mjs.
+ */
+
+nav,
+#burger-menu {
+  background-color: #1d1d1b !important;
+}
+
+nav,
+nav a,
+nav button,
+#burger-menu,
+#burger-menu a,
+#burger-menu button {
+  color: #ffffff !important;
+}
+
+/* Íconos (MainNavIcons, burger toggle, NavUser) se pintan vía fill SVG
+   leyendo colores de tema (neutral500/neutral1000/primary600...) — se
+   fuerzan a blanco para que no desaparezcan sobre el fondo negro. */
+nav svg path,
+#burger-menu svg path {
+  fill: #ffffff !important;
+}
+
+/* Bordes/divisores del nav (MainNavWrapper, Divider, borde superior de
+   NavUser) usan neutral150/200 — se sustituyen por el overlay-on-dark-12
+   de DESIGN.md §2.1 para mantener la separación visual sobre negro. */
+nav,
+nav *,
+#burger-menu * {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Hover de enlaces (por defecto neutral100) */
+nav a:hover,
+nav button:hover,
+#burger-menu a:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Enlace activo (por defecto primary100 con ícono primary600) */
+nav a.active,
+#burger-menu a.active {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+nav a.active svg path,
+#burger-menu a.active svg path {
+  fill: #ffffff !important;
+}
+
+/* NOTA: el menú desplegable de NavUser (Menu.Content de Radix) se monta en
+   un Portal fuera del DOM de `nav`, así que no lo alcanzan estos selectores
+   — se queda con el tema claro/oscuro normal del admin, no con el chrome
+   negro. Es el comportamiento esperado: es un popover sobre superficie de
+   contenido, no parte del nav en sí. */

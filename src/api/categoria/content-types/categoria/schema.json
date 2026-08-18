@@ -4,7 +4,7 @@
   "info": {
     "singularName": "categoria",
     "pluralName": "categorias",
-    "displayName": "Categoria",
+    "displayName": "Categoría",
     "description": "Catálogo de categorías editoriales de noticias/comunicados"
   },
   "options": {

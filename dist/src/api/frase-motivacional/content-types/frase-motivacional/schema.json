@@ -1,0 +1,21 @@
+{
+    "kind": "collectionType",
+    "collectionName": "frases_motivacionales",
+    "info": {
+        "singularName": "frase-motivacional",
+        "pluralName": "frases-motivacionales",
+        "displayName": "Frase motivacional",
+        "description": "Pool de frases cortas de ánimo, mostradas junto al saludo de la home"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "texto": {
+            "type": "string",
+            "required": true,
+            "maxLength": 140
+        }
+    }
+}

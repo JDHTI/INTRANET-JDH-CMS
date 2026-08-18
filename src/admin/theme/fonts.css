@@ -1,0 +1,54 @@
+/**
+ * Centrale Sans para el admin de Strapi — mismos 4 pesos y misma pila de
+ * respaldo que INTRANET-JDH-UI/src/app/globals.css (DESIGN.md §2.4).
+ * Sólo se incluyen las variantes rectas: el admin no usa cursivas.
+ */
+
+@font-face {
+  font-family: "Centrale Sans";
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/centrale-sans-light.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Centrale Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/centrale-sans-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Centrale Sans";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/centrale-sans-medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Centrale Sans";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/centrale-sans-bold.woff2") format("woff2");
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family:
+    "Centrale Sans",
+    "Montserrat",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+}

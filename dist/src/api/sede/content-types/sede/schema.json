@@ -1,0 +1,26 @@
+{
+    "kind": "collectionType",
+    "collectionName": "sedes",
+    "info": {
+        "singularName": "sede",
+        "pluralName": "sedes",
+        "displayName": "Sede",
+        "description": "Espejo editorial de las sedes (Site) de INTRANET-JDH-API, para segmentar notificaciones por sede"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "name": {
+            "type": "string",
+            "required": true
+        },
+        "externalId": {
+            "type": "string",
+            "required": true,
+            "unique": true,
+            "description": "Site.id de INTRANET-JDH-API (uuid). Poblado por scripts/seed-sedes.js, no se edita a mano."
+        }
+    }
+}

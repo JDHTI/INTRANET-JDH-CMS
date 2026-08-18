@@ -1,0 +1,30 @@
+{
+    "kind": "collectionType",
+    "collectionName": "zonas",
+    "info": {
+        "singularName": "zona",
+        "pluralName": "zonas",
+        "displayName": "Zona",
+        "description": "Catálogo fijo de zonas/sedes de JDH"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "code": {
+            "type": "uid",
+            "required": true
+        },
+        "label": {
+            "type": "string",
+            "required": true
+        },
+        "noticias": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::noticia.noticia",
+            "mappedBy": "zona"
+        }
+    }
+}

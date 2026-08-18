@@ -1,0 +1,30 @@
+{
+    "kind": "collectionType",
+    "collectionName": "categoria_documentos",
+    "info": {
+        "singularName": "categoria-documento",
+        "pluralName": "categoria-documentos",
+        "displayName": "Categoría de documento",
+        "description": "Catálogo de categorías del repositorio documental (Políticas, Reglamentos, Formatos, Manuales…)"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "name": {
+            "type": "string",
+            "required": true
+        },
+        "slug": {
+            "type": "uid",
+            "targetField": "name"
+        },
+        "documentos": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::documento.documento",
+            "mappedBy": "categoria"
+        }
+    }
+}

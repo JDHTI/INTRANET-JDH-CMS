@@ -4,7 +4,7 @@
   "info": {
     "singularName": "categoria-documento",
     "pluralName": "categoria-documentos",
-    "displayName": "Categoria de documento",
+    "displayName": "Categoría de documento",
     "description": "Catálogo de categorías del repositorio documental (Políticas, Reglamentos, Formatos, Manuales…)"
   },
   "options": {

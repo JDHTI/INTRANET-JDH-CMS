@@ -73,6 +73,11 @@
     },
     "readingTimeMin": {
       "type": "integer"
+    },
+    "notificacion": {
+      "type": "component",
+      "component": "notificaciones.notificacion",
+      "repeatable": false
     }
   }
 }
