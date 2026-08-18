@@ -4,7 +4,7 @@
   "info": {
     "singularName": "tag",
     "pluralName": "tags",
-    "displayName": "Tag",
+    "displayName": "Etiqueta",
     "description": "Catálogo de tags libres reutilizables entre noticias"
   },
   "options": {

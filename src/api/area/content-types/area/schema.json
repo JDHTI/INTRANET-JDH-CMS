@@ -4,7 +4,7 @@
   "info": {
     "singularName": "area",
     "pluralName": "areas",
-    "displayName": "Area",
+    "displayName": "Área",
     "description": "Catálogo de áreas que publican contenido (actúan como autor de la noticia)"
   },
   "options": {

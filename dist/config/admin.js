@@ -16,9 +16,12 @@ const config = ({ env }) => ({
         encryptionKey: env('ENCRYPTION_KEY'),
     },
     flags: {
-        nps: env.bool('FLAG_NPS', true),
-        promoteEE: env.bool('FLAG_PROMOTE_EE', true),
-        docLinks: env.bool('FLAG_DOC_LINKS', true),
+        // Chrome promocional de Strapi, no editorial — apagado por defecto para
+        // una intranet interna. Sigue siendo overrideable por entorno si hace
+        // falta reactivarlo puntualmente.
+        nps: env.bool('FLAG_NPS', false), // encuesta NPS
+        promoteEE: env.bool('FLAG_PROMOTE_EE', false), // upsell de Enterprise Edition
+        docLinks: env.bool('FLAG_DOC_LINKS', true), // enlaces a docs.strapi.io (útil para el equipo dev)
     },
 });
 exports.default = config;

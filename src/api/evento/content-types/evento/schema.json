@@ -36,6 +36,11 @@
     "requiresRsvp": {
       "type": "boolean",
       "default": false
+    },
+    "notificacion": {
+      "type": "component",
+      "component": "notificaciones.notificacion",
+      "repeatable": false
     }
   }
 }

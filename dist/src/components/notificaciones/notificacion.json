@@ -1,0 +1,53 @@
+{
+    "collectionName": "components_notificaciones_notificaciones",
+    "info": {
+        "displayName": "Notificación",
+        "description": "Envío opcional de una notificación a la campana de la intranet al publicar",
+        "icon": "bell"
+    },
+    "options": {},
+    "attributes": {
+        "enviar": {
+            "type": "boolean",
+            "default": false,
+            "required": true
+        },
+        "titulo": {
+            "type": "string",
+            "description": "Opcional; si va vacío se usa el título de la entrada"
+        },
+        "mensaje": {
+            "type": "text",
+            "maxLength": 200
+        },
+        "prioridad": {
+            "type": "enumeration",
+            "enum": ["normal", "importante", "urgente"],
+            "default": "normal"
+        },
+        "audiencia": {
+            "type": "enumeration",
+            "enum": ["todos", "sede", "area"],
+            "default": "todos",
+            "required": true
+        },
+        "sedes": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::sede.sede"
+        },
+        "areas": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::area.area"
+        },
+        "programadaPara": {
+            "type": "datetime"
+        },
+        "recordatorioDiasAntes": {
+            "type": "integer",
+            "min": 1,
+            "max": 60
+        }
+    }
+}
