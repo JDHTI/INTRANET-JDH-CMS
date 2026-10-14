@@ -1,6 +1,7 @@
 import type { Core } from '@strapi/strapi';
 
 import { applyContentManagerLabels } from './bootstrap/content-manager-labels';
+import { ensureProductionAccess } from './bootstrap/production-access';
 import { registerPublishHook } from './notificaciones/publish-hook';
 
 // Strapi hardcodea 'en' como locale por defecto del admin y sólo lo cambia
@@ -34,5 +35,6 @@ export default {
     });
 
     await applyContentManagerLabels({ strapi });
+    await ensureProductionAccess({ strapi });
   },
 };

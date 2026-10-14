@@ -11,3 +11,8 @@ build
 README.md
 compose.yaml
 Dockerfile
+.claude
+docs
+graphify-out
+# subidas locales de desarrollo: en producción viven en el volumen cms_uploads
+public/uploads/*
