@@ -1,0 +1,86 @@
+# CI en runners de GitHub; CD en el runner self-hosted del servidor
+# intranet.jdh.local (192.168.100.217). El servidor está en la red interna: el
+# runner se conecta saliendo hacia GitHub, no hay puertos abiertos para esto.
+#
+# Strapi se construye desde su clon en el servidor y corre en el stack de
+# compose que vive en el repo del API (servicio `cms`, detrás de Caddy en
+# cms-intranet.jdh.local). Configuración del runner y de las deploy keys:
+# INTRANET-JDH-API deploy/README.md → CI/CD.
+name: CI/CD
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Tipos
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      # Misma versión que fija el Dockerfile (package.json no trae
+      # "packageManager").
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.15.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec tsc --noEmit
+
+  # `strapi build` (panel de admin) corre dentro de la imagen.
+  image:
+    name: Imagen Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Desplegar en intranet.jdh.local
+    needs: [check, image]
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: [self-hosted, intranet-jdh]
+    timeout-minutes: 30
+    environment: produccion
+    concurrency:
+      group: deploy-intranet-cms
+      cancel-in-progress: false
+    env:
+      CMS_DIR: /home/intranet/apps/INTRANET-JDH-CMS
+      STACK_DIR: /home/intranet/apps/INTRANET-JDH-API
+      # Común a los 3 repos: comparten el stack, y dos builds/respaldos a la
+      # vez sobre el mismo compose se pisan.
+      DEPLOY_LOCK: /home/intranet/apps/.deploy.lock
+    steps:
+      - name: Actualizar el código y desplegar el CMS
+        # deploy.sh: respaldo pre-deploy (incluye la biblioteca de medios) →
+        # build → up → verificación de UI, CMS y /health/ready del API.
+        run: |
+          exec 9>"$DEPLOY_LOCK"
+          flock 9
+          cd "$CMS_DIR"
+          git fetch --prune origin
+          git checkout --force master
+          git reset --hard "${GITHUB_SHA}"
+          git log --oneline -1
+          "$STACK_DIR/deploy/scripts/deploy.sh" cms

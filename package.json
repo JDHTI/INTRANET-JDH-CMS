@@ -4,6 +4,7 @@
   "private": true,
   "description": "A Strapi application",
   "scripts": {
+    "admin:create": "node ./scripts/create-admin.js",
     "build": "strapi build",
     "console": "strapi console",
     "deploy": "strapi deploy",
