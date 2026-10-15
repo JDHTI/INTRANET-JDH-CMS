@@ -1,0 +1,63 @@
+{
+  "areas": [
+    { "name": "Calidad", "slug": "calidad" },
+    { "name": "Comercial", "slug": "comercial" },
+    { "name": "Comunicaciones internas", "slug": "comunicaciones-internas" },
+    { "name": "Gerencia General", "slug": "gerencia-general" },
+    { "name": "Gestión Humana", "slug": "gestion-humana" },
+    { "name": "Infraestructura", "slug": "infraestructura" },
+    { "name": "Logística", "slug": "logistica" },
+    { "name": "Mercadeo", "slug": "mercadeo" },
+    { "name": "Operaciones", "slug": "operaciones" },
+    { "name": "Seguridad Física", "slug": "seguridad-fisica" },
+    { "name": "Seguridad de la Información", "slug": "seguridad-de-la-informacion" },
+    { "name": "Seguridad y Salud en el Trabajo", "slug": "seguridad-y-salud-en-el-trabajo" },
+    { "name": "Talento Humano", "slug": "talento-humano" }
+  ],
+  "categorias": [
+    { "name": "Bienestar", "slug": "bienestar" },
+    { "name": "Comercial", "slug": "comercial" },
+    { "name": "Corporativo", "slug": "corporativo" },
+    { "name": "Operación", "slug": "operacion" },
+    { "name": "Políticas", "slug": "politicas" },
+    { "name": "Reconocimiento", "slug": "reconocimiento" },
+    { "name": "Seguridad", "slug": "seguridad" }
+  ],
+  "zonas": [
+    { "code": "nacional", "label": "Nacional" },
+    { "code": "armenia", "label": "Armenia" },
+    { "code": "barranquilla", "label": "Barranquilla" },
+    { "code": "bogota", "label": "Bogotá" },
+    { "code": "bucaramanga", "label": "Bucaramanga" },
+    { "code": "cartagena", "label": "Cartagena" },
+    { "code": "medellin", "label": "Medellín" },
+    { "code": "uraba", "label": "Urabá" }
+  ],
+  "tags": [
+    { "name": "Armenia", "slug": "armenia" },
+    { "name": "Barranquilla", "slug": "barranquilla" },
+    { "name": "Bienestar", "slug": "bienestar" },
+    { "name": "Bogotá", "slug": "bogota" },
+    { "name": "Bucaramanga", "slug": "bucaramanga" },
+    { "name": "Calidad", "slug": "calidad" },
+    { "name": "Cartagena", "slug": "cartagena" },
+    { "name": "Comercial", "slug": "comercial" },
+    { "name": "Corporativo", "slug": "corporativo" },
+    { "name": "Familia", "slug": "familia" },
+    { "name": "Infraestructura", "slug": "infraestructura" },
+    { "name": "Liderazgo", "slug": "liderazgo" },
+    { "name": "Medellín", "slug": "medellin" },
+    { "name": "Operación", "slug": "operacion" },
+    { "name": "Políticas", "slug": "politicas" },
+    { "name": "Reconocimiento", "slug": "reconocimiento" },
+    { "name": "Resultados", "slug": "resultados" },
+    { "name": "Seguridad", "slug": "seguridad" },
+    { "name": "Urabá", "slug": "uraba" }
+  ],
+  "categoriasDocumento": [
+    { "name": "Políticas", "slug": "politicas" },
+    { "name": "Reglamentos", "slug": "reglamentos" },
+    { "name": "Formatos", "slug": "formatos" },
+    { "name": "Manuales", "slug": "manuales" }
+  ]
+}

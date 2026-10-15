@@ -10,6 +10,7 @@
     "deploy": "strapi deploy",
     "dev": "strapi develop",
     "develop": "strapi develop",
+    "seed:catalogos": "node ./scripts/seed-catalogos.js",
     "seed:example": "node ./scripts/seed.js",
     "seed:documentos": "node ./scripts/seed-documentos.js",
     "seed:eventos": "node ./scripts/seed-eventos.js",
