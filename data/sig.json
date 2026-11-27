@@ -1,0 +1,35 @@
+{
+  "documentos": [
+    {
+      "title": "Nuestra historia",
+      "slug": "historia",
+      "seccion": "cultura_historia",
+      "orden": 1,
+      "parrafos": [
+        "Hace más de 30 años nació Juan D. Hoyos Distribuciones (JDH) con un propósito claro: conectar a los mejores proveedores con los negocios que alimentan a Colombia. Desde entonces, JDH ha sido mucho más que un distribuidor: ha sido un aliado estratégico para restaurantes, hoteles y negocios que buscan calidad, frescura y respaldo en cada entrega.",
+        "El crecimiento de la compañía ha sido posible gracias a la confianza de sus clientes, al compromiso de sus colaboradores y al trabajo conjunto con proveedores que comparten su pasión por la excelencia, sobre una red de distribución robusta basada en servicio, innovación y un profundo conocimiento del mercado.",
+        "JDH no solo entrega productos: entrega soluciones. La compañía se asegura de que cada ingrediente y cada producto llegue en el momento justo y en las condiciones perfectas, reconociendo que detrás de cada compra hay un plato que se sirve y una experiencia que se crea."
+      ]
+    },
+    {
+      "title": "Misión",
+      "slug": "mision",
+      "seccion": "cultura_mision",
+      "orden": 1,
+      "parrafos": [
+        "Ser una compañía especializada en la distribución y comercialización de productos para el mercado institucional. El servicio de JDH está acompañado de una propuesta de valor para sus clientes, empleados y proveedores.",
+        "JDH se conforma por un equipo de trabajo proactivo, apasionado por su labor y con alta capacidad de toma de decisiones; estos aspectos caracterizan y fomentan su ser y quehacer como organización."
+      ]
+    },
+    {
+      "title": "Visión",
+      "slug": "vision",
+      "seccion": "cultura_vision",
+      "orden": 1,
+      "parrafos": [
+        "Ser, al año 2030, un grupo de compañías con presencia en las principales ciudades del país. JDH logrará este desafío siguiendo con disciplina los valores de la empresa: innovación, calidad humana, pasión, liderazgo, velocidad, flexibilidad y positiva respuesta a sus clientes y esquema de distribución.",
+        "JDH continuará trabajando día a día para desarrollar su desempeño en el canal institucional y convertirse en un referente de calidad, excelencia y servicio."
+      ]
+    }
+  ]
+}
