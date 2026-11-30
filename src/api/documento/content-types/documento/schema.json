@@ -5,7 +5,7 @@
     "singularName": "documento",
     "pluralName": "documentos",
     "displayName": "Documento",
-    "description": "Documentos y políticas corporativas descargables de la intranet"
+    "description": "Documentos del SIG (Sistema Integrado de Gestión): páginas de lectura y archivos descargables"
   },
   "options": {
     "draftAndPublish": true
@@ -18,17 +18,64 @@
     },
     "slug": {
       "type": "uid",
-      "targetField": "title"
+      "targetField": "title",
+      "required": true
     },
     "description": {
       "type": "text",
       "maxLength": 280
     },
+    "presentacion": {
+      "type": "enumeration",
+      "enum": ["descarga", "pagina"],
+      "default": "descarga",
+      "required": true
+    },
+    "contenido": {
+      "type": "blocks"
+    },
     "file": {
       "type": "media",
       "multiple": false,
-      "required": true,
+      "required": false,
       "allowedTypes": ["files", "images"]
+    },
+    "seccion": {
+      "type": "enumeration",
+      "enum": [
+        "cultura_historia",
+        "cultura_mision",
+        "cultura_vision",
+        "cultura_codigo_etica",
+        "sig_politicas",
+        "sig_mapa_procesos",
+        "sst_seguridad_salud",
+        "sst_emergencias",
+        "sst_sig",
+        "sst_sagrilaft_etica",
+        "sst_habeas_data"
+      ]
+    },
+    "componente": {
+      "type": "enumeration",
+      "enum": ["ambiental", "calidad", "sst", "rh"]
+    },
+    "orden": {
+      "type": "integer"
+    },
+    "codigo": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "obligatorio": {
+      "type": "boolean",
+      "default": false
+    },
+    "evaluacionUrl": {
+      "type": "string",
+      "regex": "^https?://\\S+$"
     },
     "categoria": {
       "type": "relation",

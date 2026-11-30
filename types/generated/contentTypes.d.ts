@@ -620,7 +620,7 @@ export interface ApiContenidoSemanalContenidoSemanal
 export interface ApiDocumentoDocumento extends Struct.CollectionTypeSchema {
   collectionName: 'documentos';
   info: {
-    description: 'Documentos y pol\u00EDticas corporativas descargables de la intranet';
+    description: 'Documentos del SIG (Sistema Integrado de Gesti\u00F3n): p\u00E1ginas de lectura y archivos descargables';
     displayName: 'Documento';
     pluralName: 'documentos';
     singularName: 'documento';
@@ -634,6 +634,11 @@ export interface ApiDocumentoDocumento extends Struct.CollectionTypeSchema {
       'manyToOne',
       'api::categoria-documento.categoria-documento'
     >;
+    codigo: Schema.Attribute.String;
+    componente: Schema.Attribute.Enumeration<
+      ['ambiental', 'calidad', 'sst', 'rh']
+    >;
+    contenido: Schema.Attribute.Blocks;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -641,22 +646,43 @@ export interface ApiDocumentoDocumento extends Struct.CollectionTypeSchema {
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 280;
       }>;
+    evaluacionUrl: Schema.Attribute.String;
     featured: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    file: Schema.Attribute.Media<'files' | 'images'> &
-      Schema.Attribute.Required;
+    file: Schema.Attribute.Media<'files' | 'images'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::documento.documento'
     > &
       Schema.Attribute.Private;
+    obligatorio: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    orden: Schema.Attribute.Integer;
+    presentacion: Schema.Attribute.Enumeration<['descarga', 'pagina']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'descarga'>;
     publishedAt: Schema.Attribute.DateTime;
     revisionDate: Schema.Attribute.Date & Schema.Attribute.Required;
-    slug: Schema.Attribute.UID<'title'>;
+    seccion: Schema.Attribute.Enumeration<
+      [
+        'cultura_historia',
+        'cultura_mision',
+        'cultura_vision',
+        'cultura_codigo_etica',
+        'sig_politicas',
+        'sig_mapa_procesos',
+        'sst_seguridad_salud',
+        'sst_emergencias',
+        'sst_sig',
+        'sst_sagrilaft_etica',
+        'sst_habeas_data',
+      ]
+    >;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    version: Schema.Attribute.String;
   };
 }
 
