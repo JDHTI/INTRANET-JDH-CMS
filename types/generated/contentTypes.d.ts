@@ -847,6 +847,36 @@ export interface ApiNotificacionNotificacion
   };
 }
 
+export interface ApiQuinquenioQuinquenio extends Struct.CollectionTypeSchema {
+  collectionName: 'quinquenios';
+  info: {
+    description: 'Tarjetas de reconocimiento por años de servicio, mostradas en el carrusel de la home';
+    displayName: 'Quinquenio';
+    pluralName: 'quinquenios';
+    singularName: 'quinquenio';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    image: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::quinquenio.quinquenio'
+    > &
+      Schema.Attribute.Private;
+    orden: Schema.Attribute.Integer;
+    publishedAt: Schema.Attribute.DateTime;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
 export interface ApiSedeSede extends Struct.CollectionTypeSchema {
   collectionName: 'sedes';
   info: {
@@ -1453,6 +1483,7 @@ declare module '@strapi/strapi' {
       'api::frase-motivacional.frase-motivacional': ApiFraseMotivacionalFraseMotivacional;
       'api::noticia.noticia': ApiNoticiaNoticia;
       'api::notificacion.notificacion': ApiNotificacionNotificacion;
+      'api::quinquenio.quinquenio': ApiQuinquenioQuinquenio;
       'api::sede.sede': ApiSedeSede;
       'api::tag.tag': ApiTagTag;
       'api::zona.zona': ApiZonaZona;

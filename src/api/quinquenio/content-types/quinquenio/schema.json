@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "quinquenios",
+  "info": {
+    "singularName": "quinquenio",
+    "pluralName": "quinquenios",
+    "displayName": "Quinquenio",
+    "description": "Tarjetas de reconocimiento por años de servicio, mostradas en el carrusel de la home"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "orden": {
+      "type": "integer"
+    }
+  }
+}
