@@ -132,6 +132,17 @@ const specs: LabelSpec[] = [
     },
   },
   {
+    uid: 'api::quinquenio.quinquenio',
+    fields: {
+      title: {
+        label: 'Título',
+        description: 'Nombre y años de servicio, p. ej. "Andrés Ceballos, 15 años en JDH". Es el texto alternativo de la imagen.',
+      },
+      image: { label: 'Imagen', description: 'La tarjeta completa; la home la muestra sin recortar.' },
+      orden: { label: 'Orden', description: 'Posición en el carrusel (menor primero).' },
+    },
+  },
+  {
     uid: 'api::area.area',
     fields: {
       name: { label: 'Nombre' },
