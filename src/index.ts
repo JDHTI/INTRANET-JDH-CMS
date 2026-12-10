@@ -3,6 +3,7 @@ import type { Core } from '@strapi/strapi';
 import { applyContentManagerLabels } from './bootstrap/content-manager-labels';
 import { ensureProductionAccess } from './bootstrap/production-access';
 import { backfillDocumentoDefaults, registerPresentacionRules } from './documentos/presentacion';
+import { registerNoticiaFijadaUnica } from './noticias/fijada-unica';
 import { registerPublishHook } from './notificaciones/publish-hook';
 
 // Strapi hardcodea 'en' como locale por defecto del admin y sólo lo cambia
@@ -25,6 +26,7 @@ export default {
 
     registerPublishHook(strapi);
     registerPresentacionRules(strapi);
+    registerNoticiaFijadaUnica(strapi);
   },
 
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
