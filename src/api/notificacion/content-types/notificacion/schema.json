@@ -5,7 +5,7 @@
     "singularName": "notificacion",
     "pluralName": "notificaciones",
     "displayName": "Notificación",
-    "description": "Notificaciones sueltas, sin noticia ni evento detrás"
+    "description": "Notificaciones sueltas, sin noticia detrás"
   },
   "options": {
     "draftAndPublish": true

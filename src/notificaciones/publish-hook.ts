@@ -2,7 +2,7 @@ import type { Core } from '@strapi/strapi';
 
 /**
  * Dispara una notificación en INTRANET-JDH-API cuando se publica una
- * noticia/evento/notificación con el interruptor `notificacion.enviar`
+ * noticia/notificación con el interruptor `notificacion.enviar`
  * activo. Strapi es el AUTOR, no el motor: el estado leído/no leído y la
  * segmentación por sede/área viven en Postgres (Employee), no aquí — ver
  * `.claude/DESIGN.md`/el plan de notificaciones para el porqué completo.
@@ -23,7 +23,6 @@ interface NotificacionComponente {
   sedes?: Array<{ externalId?: string }>;
   areas?: Array<{ name?: string }>;
   programadaPara?: string;
-  recordatorioDiasAntes?: number;
 }
 
 interface PublishedDocument {
@@ -31,14 +30,13 @@ interface PublishedDocument {
   slug?: string;
   title?: string;
   titulo?: string;
-  startDate?: string;
   publishedAt?: string | null;
   notificacion?: NotificacionComponente | null;
   enlace?: string;
 }
 
 interface IngestPayload {
-  fuente: 'NOTICIA' | 'EVENTO' | 'CERTIFICADO';
+  fuente: 'NOTICIA' | 'CERTIFICADO';
   fuenteId: string;
   slug?: string;
   titulo: string;
@@ -46,8 +44,6 @@ interface IngestPayload {
   idempotencyKey: string;
   audiencia: { tipo: string; valores: string[] };
   programadaPara?: string;
-  recordatorioDiasAntes?: number;
-  fechaEvento?: string;
   publicadoPor?: string;
 }
 
@@ -59,15 +55,13 @@ type Adapter = (doc: PublishedDocument) => IngestPayload | null;
  */
 const ADAPTERS: Record<string, Adapter> = {
   'api::noticia.noticia': (doc) => buildPayload(doc, 'NOTICIA', `/noticias/${doc.slug}`),
-  'api::evento.evento': (doc) => buildPayload(doc, 'EVENTO', `/eventos?mes=${(doc.startDate ?? '').slice(0, 7)}`, doc.startDate),
-  'api::notificacion.notificacion': (doc) => buildPayload(doc, 'NOTICIA', doc.enlace ?? '/', undefined, true),
+  'api::notificacion.notificacion': (doc) => buildPayload(doc, 'NOTICIA', doc.enlace ?? '/', true),
 };
 
 function buildPayload(
   doc: PublishedDocument,
   fuente: IngestPayload['fuente'],
   fallbackHref: string,
-  fechaEvento?: string,
   isStandalone = false
 ): IngestPayload | null {
   const n = doc.notificacion;
@@ -92,8 +86,6 @@ function buildPayload(
     idempotencyKey: `${doc.documentId}:${doc.publishedAt ?? new Date().toISOString()}`,
     audiencia: { tipo: audienciaTipo, valores },
     programadaPara: n.programadaPara,
-    recordatorioDiasAntes: fechaEvento ? n.recordatorioDiasAntes : undefined,
-    fechaEvento,
   };
 }
 

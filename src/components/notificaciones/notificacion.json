@@ -43,11 +43,6 @@
     },
     "programadaPara": {
       "type": "datetime"
-    },
-    "recordatorioDiasAntes": {
-      "type": "integer",
-      "min": 1,
-      "max": 60
     }
   }
 }

@@ -3,11 +3,11 @@
 /**
  * Semilla del módulo "contenido semanal" — el bloque editorial de la home de
  * la intranet (mini-texto tipo salud mental/bienestar, uno por semana).
- * Mismo patrón que `seed-eventos.js`: latch propio (`contenidoSemanalSeedHasRun`,
+ * Mismo patrón que `seed-documentos.js`: latch propio (`contenidoSemanalSeedHasRun`,
  * no el `initHasRun` global de `seed.js`) y permisos idempotentes
  * (`ensurePublicPermissions`, `findOne` antes de `create`).
  *
- * Como `evento`, no tiene relaciones — no hace falta catálogo. A diferencia de
+ * No tiene relaciones — no hace falta catálogo. A diferencia de
  * `noticia`, la fecha editorial (`fechaPublicacion`) no necesita el
  * workaround de `strapi.db.query(...).update(...)` para el `publishedAt`
  * histórico: `fechaPublicacion` es un campo propio, no `publishedAt`, así que
@@ -180,7 +180,7 @@ function toStrapiBlocks(blocks) {
 async function importContenidosSemanales() {
   for (const contenido of CONTENIDOS) {
     // `title` es único en esta semilla, pero el slug igual incluye la fecha
-    // — mismo criterio defensivo que `evento` (varias semanas podrían
+    // — criterio defensivo (varias semanas podrían
     // reutilizar un título similar, p. ej. una campaña que se repite).
     await strapi.documents('api::contenido-semanal.contenido-semanal').create({
       data: {

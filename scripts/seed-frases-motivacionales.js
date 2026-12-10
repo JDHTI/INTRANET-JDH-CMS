@@ -3,12 +3,12 @@
 /**
  * Semilla del pool de frases motivacionales — complemento corto de ánimo que
  * acompaña al saludo ("Buenos días, ...") de la home de la intranet. Mismo
- * patrón que `seed-eventos.js`/`seed-contenido-semanal.js`: latch propio
+ * patrón que `seed-documentos.js`/`seed-contenido-semanal.js`: latch propio
  * (`frasesMotivacionalesSeedHasRun`, no el `initHasRun` global de `seed.js`)
  * y permisos idempotentes (`ensurePublicPermissions`, `findOne` antes de
  * `create`).
  *
- * Sin relaciones ni media, igual que `evento` — el content-type más simple
+ * Sin relaciones ni media — el content-type más simple
  * del repo. A diferencia de `contenido-semanal` (una entrada vigente a la
  * vez), aquí las ~15 entradas conviven todas activas: el frontend
  * (`getFraseMotivacional`) elige una al azar del pool completo en cada visita.

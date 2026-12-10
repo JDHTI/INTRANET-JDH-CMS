@@ -102,19 +102,6 @@ const specs: LabelSpec[] = [
     },
   },
   {
-    uid: 'api::evento.evento',
-    fields: {
-      title: { label: 'Título' },
-      slug: { label: 'Slug (URL)', description: SLUG_FROM_TITLE },
-      startDate: { label: 'Fecha de inicio' },
-      startTime: { label: 'Hora de inicio' },
-      locationName: { label: 'Lugar' },
-      address: { label: 'Dirección' },
-      requiresRsvp: { label: 'Requiere confirmación' },
-      notificacion: { label: 'Notificación' },
-    },
-  },
-  {
     uid: 'api::contenido-semanal.contenido-semanal',
     fields: {
       title: { label: 'Título' },
@@ -134,12 +121,9 @@ const specs: LabelSpec[] = [
   {
     uid: 'api::quinquenio.quinquenio',
     fields: {
-      title: {
-        label: 'Título',
-        description: 'Nombre y años de servicio, p. ej. "Andrés Ceballos, 15 años en JDH". Es el texto alternativo de la imagen.',
-      },
-      image: { label: 'Imagen', description: 'La tarjeta completa; la home la muestra sin recortar.' },
-      orden: { label: 'Orden', description: 'Posición en el carrusel (menor primero).' },
+      nombre: { label: 'Nombre', description: 'Nombre completo de la persona, p. ej. "Andrés Ceballos".' },
+      anios: { label: 'Años en la compañía', description: 'Solo el número, p. ej. 15. La intranet arma el texto "15 años".' },
+      foto: { label: 'Foto', description: 'Foto de la persona (no la tarjeta armada).' },
     },
   },
   {
@@ -214,7 +198,6 @@ const specs: LabelSpec[] = [
       sedes: { label: 'Sedes' },
       areas: { label: 'Áreas' },
       programadaPara: { label: 'Programada para' },
-      recordatorioDiasAntes: { label: 'Recordatorio (días antes)' },
     },
   },
 ];

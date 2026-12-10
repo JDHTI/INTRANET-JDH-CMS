@@ -35,14 +35,6 @@ export interface NotificacionesNotificacion extends Struct.ComponentSchema {
     > &
       Schema.Attribute.DefaultTo<'normal'>;
     programadaPara: Schema.Attribute.DateTime;
-    recordatorioDiasAntes: Schema.Attribute.Integer &
-      Schema.Attribute.SetMinMax<
-        {
-          max: 60;
-          min: 1;
-        },
-        number
-      >;
     sedes: Schema.Attribute.Relation<'oneToMany', 'api::sede.sede'>;
     titulo: Schema.Attribute.String;
   };

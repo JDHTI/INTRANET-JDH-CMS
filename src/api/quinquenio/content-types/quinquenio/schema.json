@@ -5,25 +5,27 @@
     "singularName": "quinquenio",
     "pluralName": "quinquenios",
     "displayName": "Quinquenio",
-    "description": "Tarjetas de reconocimiento por años de servicio, mostradas en el carrusel de la home"
+    "description": "Reconocimiento por años de servicio: nombre, años en la compañía y foto de cada persona"
   },
   "options": {
     "draftAndPublish": true
   },
   "pluginOptions": {},
   "attributes": {
-    "title": {
+    "nombre": {
       "type": "string",
       "required": true
     },
-    "image": {
+    "anios": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "foto": {
       "type": "media",
       "multiple": false,
       "required": true,
       "allowedTypes": ["images"]
-    },
-    "orden": {
-      "type": "integer"
     }
   }
 }
