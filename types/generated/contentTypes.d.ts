@@ -845,6 +845,7 @@ export interface ApiQuinquenioQuinquenio extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
   };
 }
+
 export interface ApiSedeSede extends Struct.CollectionTypeSchema {
   collectionName: 'sedes';
   info: {
@@ -1387,6 +1388,14 @@ export interface PluginUsersPermissionsUser
   options: {
     draftAndPublish: false;
     timestamps: true;
+  };
+  pluginOptions: {
+    'content-manager': {
+      visible: false;
+    };
+    'content-type-builder': {
+      visible: false;
+    };
   };
   attributes: {
     blocked: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;

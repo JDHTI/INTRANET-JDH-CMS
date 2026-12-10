@@ -12,6 +12,7 @@ import chromeCss from './theme/chrome.css?inline';
 import MenuLogo from './assets/mark-white.png';
 import AuthLogo from './assets/full-black.png';
 import { lightTheme, darkTheme } from './theme/tokens';
+import { conNoticiaFijadaUnica, type DocumentActionComponent } from './noticia-fijada';
 
 export default {
   config: {
@@ -47,10 +48,22 @@ export default {
       },
     },
   },
-  bootstrap() {
+  bootstrap(app: StrapiApp) {
     const style = document.createElement('style');
     style.setAttribute('data-jdh-admin-theme', '');
     style.textContent = `${fontsCss}\n${chromeCss}`;
     document.head.appendChild(style);
+
+    // Aviso al publicar una segunda noticia fijada (ver ./noticia-fijada.tsx).
+    const contentManager = app.getPlugin('content-manager') as unknown as {
+      apis: {
+        addDocumentAction: (
+          reducer: (actions: DocumentActionComponent[]) => DocumentActionComponent[],
+        ) => void;
+      };
+    };
+    contentManager.apis.addDocumentAction((actions) =>
+      actions.map((action) => (action.type === 'publish' ? conNoticiaFijadaUnica(action) : action)),
+    );
   },
 };
