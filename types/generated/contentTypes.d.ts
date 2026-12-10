@@ -686,45 +686,6 @@ export interface ApiDocumentoDocumento extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiEventoEvento extends Struct.CollectionTypeSchema {
-  collectionName: 'eventos';
-  info: {
-    description: 'Calendario corporativo: capacitaciones, celebraciones y actividades internas';
-    displayName: 'Evento';
-    pluralName: 'eventos';
-    singularName: 'evento';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    address: Schema.Attribute.Text;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::evento.evento'
-    > &
-      Schema.Attribute.Private;
-    locationName: Schema.Attribute.String;
-    notificacion: Schema.Attribute.Component<
-      'notificaciones.notificacion',
-      false
-    >;
-    publishedAt: Schema.Attribute.DateTime;
-    requiresRsvp: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    slug: Schema.Attribute.UID<'title'>;
-    startDate: Schema.Attribute.Date & Schema.Attribute.Required;
-    startTime: Schema.Attribute.Time;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
 export interface ApiFraseMotivacionalFraseMotivacional
   extends Struct.CollectionTypeSchema {
   collectionName: 'frases_motivacionales';
@@ -816,7 +777,7 @@ export interface ApiNotificacionNotificacion
   extends Struct.CollectionTypeSchema {
   collectionName: 'notificaciones';
   info: {
-    description: 'Notificaciones sueltas, sin noticia ni evento detr\u00E1s';
+    description: 'Notificaciones sueltas, sin noticia detr\u00E1s';
     displayName: 'Notificaci\u00F3n';
     pluralName: 'notificaciones';
     singularName: 'notificacion';
@@ -850,7 +811,7 @@ export interface ApiNotificacionNotificacion
 export interface ApiQuinquenioQuinquenio extends Struct.CollectionTypeSchema {
   collectionName: 'quinquenios';
   info: {
-    description: 'Tarjetas de reconocimiento por años de servicio, mostradas en el carrusel de la home';
+    description: 'Reconocimiento por a\u00F1os de servicio: nombre, a\u00F1os en la compa\u00F1\u00EDa y foto de cada persona';
     displayName: 'Quinquenio';
     pluralName: 'quinquenios';
     singularName: 'quinquenio';
@@ -859,19 +820,26 @@ export interface ApiQuinquenioQuinquenio extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    anios: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    image: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    foto: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::quinquenio.quinquenio'
     > &
       Schema.Attribute.Private;
-    orden: Schema.Attribute.Integer;
+    nombre: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1479,7 +1447,6 @@ declare module '@strapi/strapi' {
       'api::categoria.categoria': ApiCategoriaCategoria;
       'api::contenido-semanal.contenido-semanal': ApiContenidoSemanalContenidoSemanal;
       'api::documento.documento': ApiDocumentoDocumento;
-      'api::evento.evento': ApiEventoEvento;
       'api::frase-motivacional.frase-motivacional': ApiFraseMotivacionalFraseMotivacional;
       'api::noticia.noticia': ApiNoticiaNoticia;
       'api::notificacion.notificacion': ApiNotificacionNotificacion;

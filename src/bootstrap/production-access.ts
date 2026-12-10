@@ -20,7 +20,6 @@ const PUBLIC_READ: Record<string, string[]> = {
   noticia: ['find', 'findOne'],
   documento: ['find', 'findOne', 'download'],
   'categoria-documento': ['find', 'findOne'],
-  evento: ['find', 'findOne'],
   'contenido-semanal': ['find', 'findOne'],
   'frase-motivacional': ['find', 'findOne'],
   quinquenio: ['find', 'findOne'],
